@@ -18,6 +18,9 @@ const _cta = Color(0xFFFCD535);
 const _onCta = Color(0xFF181A1F);
 const _footer = Color(0xFF1E252F);
 
+/// True while the Wallet tab is selected. ShellPage listens to this.
+final walletMode = ValueNotifier(false);
+
 TextStyle _s(double size, [Color color = _text, FontWeight w = FontWeight.w600]) =>
     TextStyle(fontSize: size, color: color, fontWeight: w);
 
@@ -34,56 +37,167 @@ class HomePage extends StatefulWidget {
 }
 
 class _HomePageState extends State<HomePage> {
-  // Exchange and Wallet show the same content; only the highlight moves.
-  int tab = 0;
+  bool get wallet => walletMode.value;
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      backgroundColor: _bg,
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-        value: SystemUiOverlayStyle.light.copyWith(
-            statusBarColor: _bg, systemNavigationBarColor: _footer),
-        child: Material(
-          color: _bg,
-          child: SafeArea(
-            bottom: false,
-            child: Column(children: [
-              Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
-              Expanded(
-                child: ListView(
-                  padding: const EdgeInsets.symmetric(horizontal: 16),
-                  children: [
-                    _search(),
-                    const SizedBox(height: 18),
-                    _balance(),
-                    const SizedBox(height: 20),
-                    _actions(),
-                    const SizedBox(height: 20),
-                    Row(children: [
-                      Expanded(child: _priceCard()),
-                      const SizedBox(width: 14),
-                      Expanded(child: _p2pCard()),
-                    ]),
-                    const SizedBox(height: 16),
-                    _markets(),
-                  ],
-                ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.light.copyWith(
+          statusBarColor: _bg, systemNavigationBarColor: _footer),
+      child: Material(
+        color: _bg,
+        child: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                children: wallet ? _wallet() : [
+                  _search(),
+                  const SizedBox(height: 18),
+                  _balance(),
+                  const SizedBox(height: 20),
+                  _actions(),
+                  const SizedBox(height: 20),
+                  Row(children: [
+                    Expanded(child: _priceCard()),
+                    const SizedBox(width: 14),
+                    Expanded(child: _p2pCard()),
+                  ]),
+                  const SizedBox(height: 16),
+                  _markets(),
+                ],
               ),
-              _discover(),
-            ]),
-          ),
+            ),
+            if (!wallet) _discover(),
+          ]),
         ),
       ),
-    
     );
   }
+
+  List<Widget> _wallet() => [
+        _tap('Search', _box(Row(children: [
+          Expanded(child: Text('Search', style: _s(14, _grey))),
+          _icon(AppIcons.search, 18, _grey),
+        ]))),
+        const SizedBox(height: 18),
+        _tap('My wallet', Row(children: [
+          const Icon(Icons.account_balance_wallet, size: 18, color: _accent),
+          const SizedBox(width: 10),
+          Text('My wallet', style: _s(14)),
+          const Icon(Icons.chevron_right, size: 20, color: _text),
+          const SizedBox(width: 8),
+          const Icon(Icons.copy_outlined, size: 18, color: _text),
+        ])),
+        Row(children: [
+          Expanded(child: Text('\$0', style: _s(40, _text, FontWeight.w800))),
+          FilledButton(
+            style: FilledButton.styleFrom(
+                backgroundColor: _cta, foregroundColor: _onCta,
+                minimumSize: const Size(132, 46),
+                shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(8))),
+            onPressed: () => _open(context, 'Receive'),
+            child: const Text('Receive', style: TextStyle(fontWeight: FontWeight.w700)),
+          ),
+        ]),
+        Text('1D  \$0 (0%)', style: _s(13, _grey)),
+        const SizedBox(height: 22),
+        Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+          for (final (icon, label) in [
+            (Icons.event_note_outlined, 'Alpha'),
+            (Icons.candlestick_chart_outlined, 'Stocks'),
+            (null, 'DeFi'),
+            (Icons.casino_outlined, 'Gacha'),
+            (null, 'More'),
+          ])
+            icon == null
+                ? _action(label == 'DeFi' ? AppIcons.earn : AppIcons.more, label)
+                : _tap(label, Column(children: [
+                    Container(
+                      width: 44, height: 44,
+                      decoration: BoxDecoration(color: _tile, borderRadius: BorderRadius.circular(12)),
+                      child: Icon(icon, color: _text),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(label, style: _s(11)),
+                  ])),
+        ]),
+        const SizedBox(height: 22),
+        _promo(),
+        const SizedBox(height: 16),
+        Row(children: [
+          Expanded(child: _tracker()),
+          const SizedBox(width: 14),
+          Expanded(child: _game()),
+        ]),
+        const SizedBox(height: 16),
+        _holdings(),
+      ];
+
+  Widget _promo() => _tap('RWA Earn Season', _box(Row(children: [
+        Expanded(
+          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+            Text('Subscribe to Share \$1,100,000 Rewards with RWA Earn Season', style: _s(15)),
+            const SizedBox(height: 6),
+            Text('Join Now >', style: _s(13, _accent)),
+          ]),
+        ),
+        const SizedBox(width: 10),
+        const Icon(Icons.account_balance, size: 56, color: _accent),
+      ])));
+
+  Widget _cardTitle(String title) => Row(children: [
+        Expanded(child: Text(title, style: _s(14, _grey))),
+        const Icon(Icons.chevron_right, color: _grey, size: 18),
+      ]);
+
+  Widget _tracker() => _tap('Tracker', _box(
+        height: 130,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          _cardTitle('Tracker'),
+          const Spacer(),
+          Text('GMC', style: _s(18, _text, FontWeight.w700)),
+          const SizedBox(height: 6),
+          Text('2 Traders Calls', style: _s(12, _grey)),
+        ]),
+      ));
+
+  Widget _game() => _tap('NBA', _box(
+        height: 130,
+        Column(children: [
+          _cardTitle('NBA'),
+          const Spacer(),
+          Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
+            Text('SAS', style: _s(13)),
+            Text('12-28\n04:00', textAlign: TextAlign.center, style: _s(12, _grey)),
+            Text('ATL', style: _s(13)),
+          ]),
+          const Spacer(),
+        ]),
+      ));
+
+  Widget _holdings() => _box(
+        height: 220,
+        Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Row(children: [
+            const Icon(Icons.star, color: _grey),
+            const SizedBox(width: 18),
+            Expanded(child: _tabs(['Holdings', 'Trending', 'Stocks', 'Perps', 'Predictions'], 'Holdings', 15)),
+          ]),
+          const SizedBox(height: 18),
+          _tabs(['Value', 'Profits', 'Losses', 'Recently Traded'], 'Value', 13),
+        ]),
+      );
 
   Widget _tap(String title, Widget child) =>
       InkWell(onTap: () => _open(context, title), child: child);
 
   Widget _header() => Row(children: [
-        _tap('Profile', _icon(AppIcons.trophy, 34)),
+        wallet
+            ? _tap('Menu', const Icon(Icons.menu, color: _text))
+            : _tap('Profile', _icon(AppIcons.trophy, 34)),
         const SizedBox(width: 14),
         _tap('Support', _icon(AppIcons.headset, 24)),
         Expanded(
@@ -94,22 +208,26 @@ class _HomePageState extends State<HomePage> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 for (final (i, label) in ['Exchange', 'Wallet'].indexed)
                   GestureDetector(
-                    onTap: () => setState(() => tab = i),
+                    onTap: () => setState(() => walletMode.value = i == 1),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
-                          color: tab == i ? _input : Colors.transparent,
+                          color: wallet == (i == 1) ? _input : Colors.transparent,
                           borderRadius: BorderRadius.circular(8)),
-                      child: Text(label, style: _s(13, tab == i ? _text : _grey, FontWeight.w700)),
+                      child: Text(label, style: _s(13, wallet == (i == 1) ? _text : _grey, FontWeight.w700)),
                     ),
                   ),
               ]),
             ),
           ),
         ),
-        _tap('Rewards', _icon(AppIcons.gift, 24)),
+        wallet
+            ? _tap('Scan', _icon(AppIcons.scan, 24))
+            : _tap('Rewards', _icon(AppIcons.gift, 24)),
         const SizedBox(width: 14),
-        _tap('Messages', _icon(AppIcons.chat, 28)),
+        _tap('Messages', wallet
+            ? const Icon(Icons.chat_outlined, color: _text)
+            : _icon(AppIcons.chat, 28)),
       ]);
 
   Widget _search() => _tap('Search', Container(
