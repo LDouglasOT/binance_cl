@@ -75,18 +75,7 @@ class _HomePageState extends State<HomePage> {
           ),
         ),
       ),
-      bottomNavigationBar: BottomNavigationBar(
-        backgroundColor: _footer,
-        type: BottomNavigationBarType.fixed,
-        selectedItemColor: _accent,
-        unselectedItemColor: _grey,
-        items: const [
-          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_markets.png')), label: 'Markets'),
-          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_trade.png')), label: 'Trade'),
-          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_futures.png')), label: 'Futures'),
-          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_assets.png')), label: 'Assets'),
-        ],
-      ),
+    
     );
   }
 

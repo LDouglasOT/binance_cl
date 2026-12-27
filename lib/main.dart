@@ -11,6 +11,6 @@ class MyApp extends StatelessWidget {
         title: 'Nile Exchange',
         debugShowCheckedModeBanner: false,
         theme: appTheme,
-        home: const HomePage(),
+        home: const ShellPage(),
       );
 }
