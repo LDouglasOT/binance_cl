@@ -44,7 +44,7 @@ class _BottomBar extends StatelessWidget {
 
   // A null icon falls back to the standard home icon.
   static const _tabs = [
-    (label: 'Home', icon: null),
+    (label: 'Home', icon: 'assets/icons/home.webp'),
     (label: 'Markets', icon: 'assets/icons/nav_markets.png'),
     (label: 'Trade', icon: 'assets/icons/nav_trade.png'),
     (label: 'Futures', icon: 'assets/icons/nav_futures.png'),
