@@ -39,38 +39,53 @@ class _HomePageState extends State<HomePage> {
 
   @override
   Widget build(BuildContext context) {
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.light.copyWith(
-          statusBarColor: _bg, systemNavigationBarColor: _footer),
-      child: Material(
-        color: _bg,
-        child: SafeArea(
-          bottom: false,
-          child: Column(children: [
-            Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
-            Expanded(
-              child: ListView(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                children: [
-                  _search(),
-                  const SizedBox(height: 18),
-                  _balance(),
-                  const SizedBox(height: 20),
-                  _actions(),
-                  const SizedBox(height: 20),
-                  Row(children: [
-                    Expanded(child: _priceCard()),
-                    const SizedBox(width: 14),
-                    Expanded(child: _p2pCard()),
-                  ]),
-                  const SizedBox(height: 16),
-                  _markets(),
-                ],
+    return Scaffold(
+      backgroundColor: _bg,
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light.copyWith(
+            statusBarColor: _bg, systemNavigationBarColor: _footer),
+        child: Material(
+          color: _bg,
+          child: SafeArea(
+            bottom: false,
+            child: Column(children: [
+              Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
+              Expanded(
+                child: ListView(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  children: [
+                    _search(),
+                    const SizedBox(height: 18),
+                    _balance(),
+                    const SizedBox(height: 20),
+                    _actions(),
+                    const SizedBox(height: 20),
+                    Row(children: [
+                      Expanded(child: _priceCard()),
+                      const SizedBox(width: 14),
+                      Expanded(child: _p2pCard()),
+                    ]),
+                    const SizedBox(height: 16),
+                    _markets(),
+                  ],
+                ),
               ),
-            ),
-            _discover(),
-          ]),
+              _discover(),
+            ]),
+          ),
         ),
+      ),
+      bottomNavigationBar: BottomNavigationBar(
+        backgroundColor: _footer,
+        type: BottomNavigationBarType.fixed,
+        selectedItemColor: _accent,
+        unselectedItemColor: _grey,
+        items: const [
+          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_markets.png')), label: 'Markets'),
+          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_trade.png')), label: 'Trade'),
+          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_futures.png')), label: 'Futures'),
+          BottomNavigationBarItem(icon: ImageIcon(AssetImage('assets/icons/nav_assets.png')), label: 'Assets'),
+        ],
       ),
     );
   }
@@ -122,7 +137,7 @@ class _HomePageState extends State<HomePage> {
 
   Widget _balance() => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Text('Est. Total Value (BTC)', style: _s(13)),
+          Text('Est. Total Value (USDT)', style: _s(13)),
           const Icon(Icons.keyboard_arrow_up, size: 18, color: _text),
         ]),
         Row(children: [
