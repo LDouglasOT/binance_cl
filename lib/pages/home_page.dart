@@ -1,24 +1,28 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'app_icons.dart';
 import 'empty_page.dart';
 
-const _bg = Color(0xFF121417);
-const _card = Color(0xFF1C1F24);
-const _toggle = Color(0xFF2A2D35);
-const _input = Color(0xFF1E2025);
-const _tile = Color(0xFF23262C);
+const _bg = Color(0xFF1E252F);
+const _card = Color(0xFF282E3A);
+const _toggle = Color(0xFF282E3A);
+const _input = Color(0xFF343B47);
+const _tile = Color(0xFF2B313D);
 const _text = Color(0xFFEAECEF);
-const _grey = Color(0xFF7C828D);
-const _section = Color(0xFF6E7480);
-const _green = Color(0xFF0ECB81);
-const _wash = Color(0xFF133830);
+const _grey = Color(0xFF7D8694);
+const _section = Color(0xFF7D8694);
+const _green = Color(0xFF2EBD85);
+const _wash = Color(0xFF1F4B44);
 const _accent = Color(0xFFF0B90B);
-const _cta = Color(0xFFF3BA2F);
+const _cta = Color(0xFFFCD535);
 const _onCta = Color(0xFF181A1F);
-const _footer = Color(0xFF14161A);
+const _footer = Color(0xFF1E252F);
 
 TextStyle _s(double size, [Color color = _text, FontWeight w = FontWeight.w600]) =>
     TextStyle(fontSize: size, color: color, fontWeight: w);
+
+Widget _icon(String path, double size, [Color? tint]) =>
+    Image.asset(path, width: size, height: size, color: tint);
 
 void _open(BuildContext context, String title) => Navigator.push(
     context, MaterialPageRoute(builder: (_) => EmptyPage(title)));
@@ -39,45 +43,45 @@ class _HomePageState extends State<HomePage> {
       value: SystemUiOverlayStyle.light.copyWith(
           statusBarColor: _bg, systemNavigationBarColor: _footer),
       child: Material(
-      color: _bg,
-      child: SafeArea(
-        bottom: false,
-        child: Column(children: [
-          Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
-          Expanded(
-            child: ListView(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
-              children: [
-                _search(),
-                const SizedBox(height: 18),
-                _balance(),
-                const SizedBox(height: 20),
-                _actions(),
-                const SizedBox(height: 20),
-                Row(children: [
-                  Expanded(child: _priceCard()),
-                  const SizedBox(width: 14),
-                  Expanded(child: _p2pCard()),
-                ]),
-                const SizedBox(height: 16),
-                _markets(),
-              ],
+        color: _bg,
+        child: SafeArea(
+          bottom: false,
+          child: Column(children: [
+            Padding(padding: const EdgeInsets.fromLTRB(16, 10, 16, 10), child: _header()),
+            Expanded(
+              child: ListView(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                children: [
+                  _search(),
+                  const SizedBox(height: 18),
+                  _balance(),
+                  const SizedBox(height: 20),
+                  _actions(),
+                  const SizedBox(height: 20),
+                  Row(children: [
+                    Expanded(child: _priceCard()),
+                    const SizedBox(width: 14),
+                    Expanded(child: _p2pCard()),
+                  ]),
+                  const SizedBox(height: 16),
+                  _markets(),
+                ],
+              ),
             ),
-          ),
-          _discover(),
-        ]),
+            _discover(),
+          ]),
+        ),
       ),
-    ));
+    );
   }
 
   Widget _tap(String title, Widget child) =>
       InkWell(onTap: () => _open(context, title), child: child);
 
   Widget _header() => Row(children: [
-        _tap('Profile', const CircleAvatar(radius: 16, backgroundColor: _card,
-            child: Icon(Icons.person, size: 20, color: _accent))),
+        _tap('Profile', _icon(AppIcons.trophy, 34)),
         const SizedBox(width: 14),
-        _tap('Support', const Icon(Icons.headphones_outlined, color: _text)),
+        _tap('Support', _icon(AppIcons.headset, 24)),
         Expanded(
           child: Center(
             child: Container(
@@ -99,21 +103,20 @@ class _HomePageState extends State<HomePage> {
             ),
           ),
         ),
-        _tap('Rewards', const Icon(Icons.local_activity_outlined, color: _text)),
+        _tap('Rewards', _icon(AppIcons.gift, 24)),
         const SizedBox(width: 14),
-        _tap('Messages', const Badge(label: Text('99+'), backgroundColor: _accent,
-            textColor: _onCta, child: Icon(Icons.comment_outlined, color: _text))),
+        _tap('Messages', _icon(AppIcons.chat, 28)),
       ]);
 
   Widget _search() => _tap('Search', Container(
-        height: 40,
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        decoration: BoxDecoration(color: _input, borderRadius: BorderRadius.circular(8)),
+        height: 42,
+        padding: const EdgeInsets.symmetric(horizontal: 14),
+        decoration: BoxDecoration(color: _card, borderRadius: BorderRadius.circular(8)),
         child: Row(children: [
-          const Icon(Icons.search, color: _grey),
-          const SizedBox(width: 8),
+          _icon(AppIcons.search, 18, _grey),
+          const SizedBox(width: 10),
           Expanded(child: Text('Search coins', style: _s(13, _grey))),
-          const Icon(Icons.crop_free, color: _grey, size: 20),
+          _icon(AppIcons.scan, 18, _grey),
         ]),
       ));
 
@@ -142,13 +145,14 @@ class _HomePageState extends State<HomePage> {
         ]),
       ]);
 
-  Widget _action(IconData icon, String label, [String? title]) => _tap(
-        title ?? label,
+  Widget _action(String icon, String label) => _tap(
+        label,
         Column(children: [
           Container(
             width: 44, height: 44,
+            alignment: Alignment.center,
             decoration: BoxDecoration(color: _tile, borderRadius: BorderRadius.circular(12)),
-            child: Icon(icon, color: _text, size: 22),
+            child: _icon(icon, 24),
           ),
           const SizedBox(height: 8),
           Text(label, style: _s(11)),
@@ -156,11 +160,11 @@ class _HomePageState extends State<HomePage> {
       );
 
   Widget _actions() => Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
-        _action(Icons.add_card_outlined, 'Add Funds'),
-        _action(Icons.person_add_alt, 'Referral'),
-        _action(Icons.shopping_bag_outlined, 'Earn'),
-        _action(Icons.people_alt_outlined, 'P2P'),
-        _action(Icons.grid_view_outlined, 'More'),
+        _action(AppIcons.addFunds, 'Add Funds'),
+        _action(AppIcons.referral, 'Referral'),
+        _action(AppIcons.earn, 'Earn'),
+        _action(AppIcons.p2p, 'P2P'),
+        _action(AppIcons.more, 'More'),
       ]);
 
   Widget _box(Widget child, {double? height}) => Container(
@@ -170,17 +174,11 @@ class _HomePageState extends State<HomePage> {
         child: child,
       );
 
-  Widget _coinIcon(String letter, Color color) => CircleAvatar(
-      radius: 14, backgroundColor: color,
-      child: letter == '₿'
-          ? const Icon(Icons.currency_bitcoin, size: 18, color: Colors.white)
-          : Text(letter, style: _s(14, Colors.white, FontWeight.w800)));
-
   Widget _priceCard() => _box(
         height: 166,
         Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
-            _coinIcon('B', const Color(0xFFF0B90B)),
+            _icon(AppIcons.coinBnb, 28),
             const SizedBox(width: 8),
             Text('BNB', style: _s(13, _grey)),
           ]),
@@ -203,9 +201,12 @@ class _HomePageState extends State<HomePage> {
           FittedBox(child: Text('Buy/Sell Crypto with UGX', style: _s(12, _grey))),
           const Spacer(),
           Row(mainAxisAlignment: MainAxisAlignment.spaceAround, children: [
-            for (final (icon, label) in [(Icons.people_alt_outlined, 'P2P'), (Icons.manage_search, 'Find Offer')])
+            for (final (icon, label) in [
+              (AppIcons.p2pOrders, 'P2P'),
+              (AppIcons.findOffer, 'Find Offer'),
+            ])
               _tap(label, Column(children: [
-                Icon(icon, color: _text),
+                _icon(icon, 28),
                 const SizedBox(height: 8),
                 Text(label, style: _s(11)),
               ])),
@@ -225,18 +226,19 @@ class _HomePageState extends State<HomePage> {
         ]),
       );
 
-  Widget _coinRow(String symbol, String name, String price, String change, Color color) => _tap(
+  Widget _coinRow(String symbol, String name, String price, String change, String icon) => _tap(
         symbol,
         Padding(
           padding: const EdgeInsets.only(top: 18),
           child: Row(children: [
-            _coinIcon(symbol == 'BTC' ? '₿' : symbol[0], color),
+            _icon(icon, 30),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
                   Text(symbol, style: _s(14, _text, FontWeight.w700)),
-                  const Icon(Icons.local_fire_department, size: 14, color: Colors.orange),
+                  const SizedBox(width: 4),
+                  const Icon(Icons.local_fire_department_outlined, size: 15, color: _accent),
                 ]),
                 Text(name, style: _s(12, _grey)),
               ]),
@@ -267,8 +269,8 @@ class _HomePageState extends State<HomePage> {
           Text('Last Price', style: _s(11, _grey)),
           SizedBox(width: 92, child: Text('24h chg%', textAlign: TextAlign.right, style: _s(11, _grey))),
         ]),
-        _coinRow('BNB', 'BNB', '469.9', '+0.75%', const Color(0xFFF0B90B)),
-        _coinRow('BTC', 'Bitcoin', '49,988.43', '+1.27%', const Color(0xFFF7931A)),
+        _coinRow('BNB', 'BNB', '469.9', '+0.75%', AppIcons.coinBnb),
+        _coinRow('BTC', 'Bitcoin', '49,988.43', '+1.27%', AppIcons.coinBtc),
       ]));
 
   Widget _discover() => Padding(
@@ -299,7 +301,7 @@ class _Spark extends CustomPainter {
     canvas.drawPath(fill, Paint()
       ..shader = const LinearGradient(
               begin: Alignment.topCenter, end: Alignment.bottomCenter,
-              colors: [_wash, Color(0x00133830)])
+              colors: [_wash, Color(0x001F4B44)])
           .createShader(Offset.zero & size));
     canvas.drawPath(line, Paint()
       ..color = _green
