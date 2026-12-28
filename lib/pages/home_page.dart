@@ -42,7 +42,7 @@ class _HomePageState extends State<HomePage> {
 
   void _switchMode(bool toWallet) {
     if (wallet == toWallet) return;
-    showWelcome(context, () {
+    showWelcome(context, wallet: toWallet, onCovered: () {
       if (mounted) setState(() => walletMode.value = toWallet);
     });
   }
