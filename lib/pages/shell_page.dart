@@ -18,7 +18,7 @@ class _ShellPageState extends State<ShellPage> {
     HomePage(),
     MarketsPage(),
     TradePage(),
-    EmptyPage('Futures'),
+    FuturesPage(),
     AssetsPage(),
   ];
 

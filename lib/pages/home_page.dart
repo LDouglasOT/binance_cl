@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app_icons.dart';
 import 'empty_page.dart';
+import 'welcome_transition.dart';
 
 const _bg = Color(0xFF1E252F);
 const _card = Color(0xFF282E3A);
@@ -28,7 +29,7 @@ Widget _icon(String path, double size, [Color? tint]) =>
     Image.asset(path, width: size, height: size, color: tint);
 
 void _open(BuildContext context, String title) => Navigator.push(
-    context, MaterialPageRoute(builder: (_) => EmptyPage(title)));
+    context, MaterialPageRoute(builder: (_) => FuturesPage()));
 
 class HomePage extends StatefulWidget {
   const HomePage({super.key});
@@ -38,6 +39,13 @@ class HomePage extends StatefulWidget {
 
 class _HomePageState extends State<HomePage> {
   bool get wallet => walletMode.value;
+
+  void _switchMode(bool toWallet) {
+    if (wallet == toWallet) return;
+    showWelcome(context, () {
+      if (mounted) setState(() => walletMode.value = toWallet);
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -208,7 +216,7 @@ class _HomePageState extends State<HomePage> {
               child: Row(mainAxisSize: MainAxisSize.min, children: [
                 for (final (i, label) in ['Exchange', 'Wallet'].indexed)
                   GestureDetector(
-                    onTap: () => setState(() => walletMode.value = i == 1),
+                    onTap: () => _switchMode(i == 1),
                     child: Container(
                       padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 7),
                       decoration: BoxDecoration(
